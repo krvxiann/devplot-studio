@@ -1,0 +1,1 @@
+export { tauriFileStorage } from './tauriStorage';

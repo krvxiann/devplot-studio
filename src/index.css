@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ---------- DevPlot Studio — design tokens (dark default, neutral, minimal) ---------- */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --dp-bg: #0e0e10;            /* app background */
+  --dp-bg-1: #141417;          /* panels */
+  --dp-bg-2: #1a1a1e;          /* raised / inputs */
+  --dp-bg-3: #222227;          /* hover */
+  --dp-bg-active: #2a2a30;     /* active */
+
+  /* Borders */
+  --dp-border: #26262b;
+  --dp-border-strong: #34343a;
+
+  /* Text */
+  --dp-text: #e4e4e7;
+  --dp-text-dim: #a1a1aa;
+  --dp-text-faint: #71717a;
+
+  /* Accent (single restrained accent) */
+  --dp-accent: #6e8bff;
+  --dp-accent-hover: #7f9aff;
+  --dp-accent-dim: rgba(110, 139, 255, 0.14);
+
+  /* Status */
+  --dp-success: #4ade80;
+  --dp-warning: #fbbf24;
+  --dp-error: #f87171;
+
+  /* Geometry */
+  --dp-radius: 6px;
+  --dp-radius-sm: 4px;
+  --dp-topbar-h: 40px;
+  --dp-statusbar-h: 24px;
+
+  /* Fonts */
+  --dp-font-ui: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --dp-font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--dp-bg);
+  color: var(--dp-text);
+  font-family: var(--dp-font-ui);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dp-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--dp-border-strong);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #4a4a52;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--dp-accent);
+  outline-offset: -1px;
+  border-radius: var(--dp-radius-sm);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- small utilities ---------- */
+.dp-panel {
+  background: var(--dp-bg-1);
+  border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius);
+}
+
+.dp-hairline {
+  border-color: var(--dp-border);
+}
+
+.dp-font-mono {
+  font-family: var(--dp-font-mono);
+}
+
+/* ---------- light theme (dark is default) ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --dp-bg: #f5f5f6;
+  --dp-bg-1: #ffffff;
+  --dp-bg-2: #f1f1f3;
+  --dp-bg-3: #e9e9ec;
+  --dp-bg-active: #e2e2e6;
+  --dp-border: #e4e4e7;
+  --dp-border-strong: #d4d4d8;
+  --dp-text: #18181b;
+  --dp-text-dim: #52525b;
+  --dp-text-faint: #a1a1aa;
+  --dp-accent: #3b5bdb;
+  --dp-accent-hover: #2f4dc7;
+  --dp-accent-dim: rgba(59, 91, 219, 0.10);
+}
+
+:root[data-reduce-motion="true"] * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
