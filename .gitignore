@@ -5,3 +5,9 @@ src-tauri/gen/
 *.log
 .DS_Store
 app-icon.png
+# generated
+vite.config.js
+vite.config.d.ts
+*.tsbuildinfo
+# user workspace projects
+workspace/
