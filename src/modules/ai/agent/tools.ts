@@ -33,6 +33,8 @@ export const AGENT_TOOLS: AiToolDef[] = [
   { name: 'create_component', description: 'Save HTML as a reusable component.', parameters: { type: 'object', properties: { name: { type: 'string' }, html: { type: 'string' }, category: { type: 'string' } }, required: ['name', 'html'] } },
   { name: 'start_preview', description: 'Start/restart live preview.', parameters: { type: 'object', properties: {} } },
   { name: 'check_errors', description: 'Return current diagnostics (JS errors, warnings, etc.).', parameters: { type: 'object', properties: {} } },
+  { name: 'apply_dom', description: 'Drive the Visual Editor on the real preview DOM.', parameters: { type: 'object', properties: { command: { type: 'string', enum: ['setStyle','setStyles','setAttribute','setText','setInnerHTML','setId','addClass','removeClass','toggleClass','insert','remove','duplicate','move','select','highlight'] }, selector: { type: 'string' }, prop: { type: 'string' }, value: { type: 'string' }, name: { type: 'string' }, html: { type: 'string' }, parentSelector: { type: 'string' }, styles: { type: 'object' }, newParentSelector: { type: 'string' }, beforeSelector: { type: 'string' } }, required: ['command'] } },
+  { name: 'reload_preview', description: 'Reload the live preview.', parameters: { type: 'object', properties: {} } },
 ];
 
 const TEXT_EXT = /\.(html?|css|s[ac]ss|less|js|mjs|cjs|jsx|ts|mts|cts|tsx|json|md|txt|xml|svg|ya?ml|toml)$/i;
@@ -65,6 +67,7 @@ export async function executeTool(name: string, argsJson: string, root: string):
       case 'create_file': {
         const p = await assertWithinRoot(root, String(args.path));
         await fsService.writeTextFile(p, String(args.contents ?? ''));
+        await invoke('reload_preview').catch(() => {});
         return `OK: wrote ${args.path}`;
       }
       case 'edit_file': {
@@ -77,6 +80,7 @@ export async function executeTool(name: string, argsJson: string, root: string):
         await fsService.writeTextFile(p, updated);
         const { useHistoryStore } = await import('@/modules/history/historyStore');
         useHistoryStore.getState().record({ source: 'ai', kind: 'edit', label: `AI edit ${args.path}`, changes: [{ path: p, before: cur, after: updated }] });
+        await invoke('reload_preview').catch(() => {});
         return `OK: edited ${args.path}`;
       }
       case 'delete_file': {
@@ -112,6 +116,15 @@ export async function executeTool(name: string, argsJson: string, root: string):
       case 'start_preview': {
         const info = await previewService.start(root);
         return `OK: preview at ${info.url} (${info.mode})`;
+      }
+      case 'apply_dom': {
+        const store = (await import('@/modules/visual/visualEditorStore')).useVisualEditorStore.getState();
+        store.apply((args.selector as string) ?? null, { ...args, command: String(args.command) });
+        return `OK: apply_dom ${String(args.command)}`;
+      }
+      case 'reload_preview': {
+        await invoke('reload_preview').catch(() => {});
+        return 'OK: reload preview';
       }
       case 'check_errors': {
         const items = useDiagnosticsStore.getState().items;
