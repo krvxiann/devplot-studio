@@ -5,6 +5,7 @@ import { useAiProviderStore } from '@/store/aiProviderStore';
 import { useProjectStore } from '@/store/projectStore';
 import { useVisualEditorStore } from '@/modules/visual/visualEditorStore';
 import { useActivityStore } from '@/store/activityStore';
+import { useSettingsStore } from '@/store/settingsStore';
 import { runAgent } from './agent/agent';
 import { ActivityTimeline } from './ActivityTimeline';
 import type { AiMode } from './types';
@@ -22,7 +23,9 @@ export function AiPanel() {
   const project = useProjectStore((s) => s.current);
   const selected = useVisualEditorStore((s) => s.selected);
 
-  const [aiMode, setAiMode] = useState<AiMode>('agent');
+  const settingsMode = useSettingsStore((s) => s.ai.mode);
+  const maxSteps = useSettingsStore((s) => s.ai.maxSteps);
+  const [aiMode, setAiMode] = useState<AiMode>(settingsMode);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [output, setOutput] = useState('');
@@ -42,6 +45,7 @@ export function AiPanel() {
         prompt: input.trim(),
         root: project.rootPath,
         mode: aiMode,
+        maxSteps,
         selected: selected?.outerHTML,
         currentFile: undefined,
       });

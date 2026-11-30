@@ -53,8 +53,18 @@ export class OpenAICompatibleProvider implements AiProvider {
   }
 
   async testConnection(): Promise<ConnectionTestResult> {
+    // Do NOT rely on listModels swallowing errors: a failed request must report ok=false.
     try {
-      const models = await this.listModels();
+      const res = await aiHttp({ method: 'GET', url: `${this.baseUrl()}/models`, headers: jsonHeaders(this.authHeaders()) });
+      if (res.status >= 400) {
+        return { ok: false, message: `HTTP ${res.status}: ${res.body.slice(0, 200)}`, capabilities: this.capabilities() };
+      }
+      let models: string[] = [];
+      try {
+        const data = JSON.parse(res.body) as { data?: { id?: string }[]; models?: { id?: string; name?: string }[] };
+        const list = (data.data ?? data.models ?? []) as { id?: string; name?: string }[];
+        models = list.map((m) => m.id ?? m.name ?? '').filter(Boolean);
+      } catch { /* empty body / unexpected shape -> still connected */ }
       return { ok: true, message: `Connected. ${models.length} model(s).`, models, capabilities: this.capabilities() };
     } catch (e) {
       return { ok: false, message: e instanceof Error ? e.message : String(e) };

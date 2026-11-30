@@ -2,6 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { I18nProvider } from '@/shared/i18n/I18nProvider';
 import { useSettingsStore, type Theme } from '@/store/settingsStore';
 import { AppRouter } from './router';
+import { ErrorBoundary } from './ErrorBoundary';
 import type { Locale } from '@/shared/i18n';
 
 function resolveTheme(theme: Theme): 'dark' | 'light' {
@@ -43,8 +44,10 @@ export function App() {
   const setLocale = useCallback((locale: Locale) => setLanguage(locale), [setLanguage]);
 
   return (
-    <I18nProvider locale={language} setLocale={setLocale}>
-      <AppRouter />
-    </I18nProvider>
+    <ErrorBoundary>
+      <I18nProvider locale={language} setLocale={setLocale}>
+        <AppRouter />
+      </I18nProvider>
+    </ErrorBoundary>
   );
 }

@@ -39,6 +39,18 @@ export interface AiSettings {
   activeProviderId: string | null;
   /** Never store API keys in source control; persisted locally in app data. */
   mode: 'ask' | 'suggest' | 'edit' | 'agent';
+  /** max agent tool-calling steps */
+  maxSteps: number;
+}
+
+export interface ProjectsSettings {
+  defaultProjectsLocation: string;
+  recentLimit: number;
+}
+
+export interface FileHandlingSettings {
+  showHidden: boolean;
+  ignoreNodeModules: boolean;
 }
 
 export interface AppSettings {
@@ -47,6 +59,8 @@ export interface AppSettings {
   visualEditor: VisualEditorSettings;
   preview: PreviewSettings;
   ai: AiSettings;
+  projects: ProjectsSettings;
+  fileHandling: FileHandlingSettings;
 }
 
 export interface SettingsState extends AppSettings {
@@ -56,6 +70,9 @@ export interface SettingsState extends AppSettings {
   setVisualEditor: (patch: Partial<VisualEditorSettings>) => void;
   setPreview: (patch: Partial<PreviewSettings>) => void;
   setAi: (patch: Partial<AiSettings>) => void;
+  setProjects: (patch: Partial<ProjectsSettings>) => void;
+  setFileHandling: (patch: Partial<FileHandlingSettings>) => void;
+  setAppearance: (patch: Partial<AppearanceSettings>) => void;
   reset: () => void;
 }
 
@@ -85,9 +102,18 @@ const DEFAULTS: AppSettings = {
     defaultDevice: 'desktop',
     reloadDelayMs: 200,
   },
+  projects: {
+    defaultProjectsLocation: '',
+    recentLimit: 10,
+  },
+  fileHandling: {
+    showHidden: true,
+    ignoreNodeModules: true,
+  },
   ai: {
     activeProviderId: null,
     mode: 'agent',
+    maxSteps: 12,
   },
 };
 
@@ -106,6 +132,10 @@ export const useSettingsStore = create<SettingsState>()(
         set((s) => ({ visualEditor: { ...s.visualEditor, ...patch } })),
       setPreview: (patch) => set((s) => ({ preview: { ...s.preview, ...patch } })),
       setAi: (patch) => set((s) => ({ ai: { ...s.ai, ...patch } })),
+      setProjects: (patch) => set((s) => ({ projects: { ...s.projects, ...patch } })),
+      setFileHandling: (patch) => set((s) => ({ fileHandling: { ...s.fileHandling, ...patch } })),
+
+      setAppearance: (patch) => set((s) => ({ appearance: { ...s.appearance, ...patch } })),
 
       reset: () => set(structuredClone(DEFAULTS)),
     }),
@@ -119,6 +149,8 @@ export const useSettingsStore = create<SettingsState>()(
         visualEditor: s.visualEditor,
         preview: s.preview,
         ai: s.ai,
+        projects: s.projects,
+        fileHandling: s.fileHandling,
       }),
     },
   ),
@@ -132,5 +164,7 @@ export function getSettings(): AppSettings {
     visualEditor: s.visualEditor,
     preview: s.preview,
     ai: s.ai,
+    projects: s.projects,
+    fileHandling: s.fileHandling,
   };
 }
