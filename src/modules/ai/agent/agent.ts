@@ -58,7 +58,7 @@ To run tools, output a fenced JSON block and nothing else after it:
 - "tool" must be one of: list_files, read_file, create_file, edit_file, delete_file, rename_file, create_folder, search, analyze_structure, create_component, apply_dom, start_preview, reload_preview, check_errors.
 - Provide correct "args". I will execute the actions and reply with results; then you continue. When done, output NO json block, just a short final summary. Do not put code in prose instead of actions.`;
 
-const OUTPUT_STYLE = `# Output style: no emojis, no decorative symbols, plain text + standard Markdown, maximally clear and precise.`;
+const OUTPUT_STYLE = `# Output style\n- no emojis, no decorative symbols, plain text + standard Markdown, maximally clear and precise.\n- Reply in the SAME language the user writes in (e.g. Russian if the user writes Russian, English if English).\n- Keep the final summary short; do not paste whole files; the work happens through tools.`;
 
 /** Autonomous agent loop with tool calling (native) OR text-action fallback + DevPlot Skills + Activity Timeline. */
 export async function runAgent(input: AgentRunInput): Promise<AgentRunResult> {
@@ -96,6 +96,7 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunResult> {
 
   let toolCalls = 0;
   let output = '';
+  let nudged = false;
 
   // restore point before autonomous mass changes
   if (mode === 'agent') {
@@ -126,6 +127,16 @@ export async function runAgent(input: AgentRunInput): Promise<AgentRunResult> {
       : (allowTools ? parseTextActions(res.content) : []);
 
     if (!calls.length || !allowTools) {
+      // Retry-for-action: a no-native-tools model that wrote prose instead of actions gets one corrective nudge.
+      if (allowTools && !nativeTools && !calls.length && !nudged) {
+        nudged = true;
+        messages.push({ role: 'assistant', content: res.content ?? '' });
+        messages.push({
+          role: 'user',
+          content: 'You did NOT run any tools. Do not describe the project or paste code. Output a fenced ```json {"actions":[{"tool":"...","args":{...}}]}``` block to actually make the changes, then continue.',
+        });
+        continue;
+      }
       if (res.content) activity.add({ kind: 'message', title: 'Response', detail: res.content.slice(0, 200), status: 'done' });
       break;
     }
