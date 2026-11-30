@@ -83,7 +83,7 @@ export function AppShell() {
               </Panel>
             </div>
             {!left.panel.collapsed && (
-              <Resizer orientation="vertical" onDrag={(d) => left.setPanelSize('left', leftSize + d)} />
+              <Resizer orientation="vertical" onDrag={(d) => left.setPanelSize('left', (cur) => cur + d)} />
             )}
           </>
         )}
@@ -98,7 +98,7 @@ export function AppShell() {
           {bottom.panel.visible && (
             <>
               {!bottom.panel.collapsed && (
-                <Resizer orientation="horizontal" onDrag={(d) => bottom.setPanelSize('bottom', bottomSize - d)} />
+                <Resizer orientation="horizontal" onDrag={(d) => bottom.setPanelSize('bottom', (cur) => cur - d)} />
               )}
               <div className="shrink-0 border-t border-[var(--dp-border)]" style={{ height: bottomSize }}>
                 <Panel
@@ -118,7 +118,7 @@ export function AppShell() {
         {right.panel.visible && (
           <>
             {!right.panel.collapsed && (
-              <Resizer orientation="vertical" onDrag={(d) => right.setPanelSize('right', rightSize - d)} />
+              <Resizer orientation="vertical" onDrag={(d) => right.setPanelSize('right', (cur) => cur - d)} />
             )}
             <div className="shrink-0 border-l border-[var(--dp-border)]" style={{ width: rightSize }}>
               <Panel
@@ -137,7 +137,7 @@ export function AppShell() {
         {ai.panel.visible && (
           <>
             {!ai.panel.collapsed && (
-              <Resizer orientation="vertical" onDrag={(d) => ai.setPanelSize('ai', aiSize - d)} />
+              <Resizer orientation="vertical" onDrag={(d) => ai.setPanelSize('ai', (cur) => cur - d)} />
             )}
             <div className="shrink-0 border-l border-[var(--dp-border)]" style={{ width: aiSize }}>
               <Panel

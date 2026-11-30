@@ -19,6 +19,13 @@ export function AiProvidersSettings() {
 
   const [tests, setTests] = useState<Record<string, ConnectionTestResult>>({});
 
+  async function fetchModels(id: string) {
+    const cfg = providers.find((p) => p.id === id);
+    if (!cfg) return;
+    const models = await createProvider(cfg).listModels();
+    setTests((s) => ({ ...s, [id]: { ok: models.length > 0, message: `${models.length} model(s)`, models } }));
+  }
+
   async function test(id: string) {
     const cfg = providers.find((p) => p.id === id);
     if (!cfg) return;
@@ -49,7 +56,7 @@ export function AiProvidersSettings() {
           </div>
           <Field label="Endpoint" value={p.endpoint} onChange={(v) => updateProvider(p.id, { endpoint: v })} />
           <Field label="API Key" value={p.apiKey ?? ''} type="password" onChange={(v) => updateProvider(p.id, { apiKey: v })} />
-          <Field label="Model" value={p.model} onChange={(v) => updateProvider(p.id, { model: v })} />
+          <ModelPicker id={p.id} model={p.model} models={tests[p.id]?.models ?? []} onChange={(v) => updateProvider(p.id, { model: v })} onFetch={() => void fetchModels(p.id)} />
           <div className="flex items-center gap-2">
             <Button variant="default" onClick={() => void test(p.id)}>{t('aiProviders.test')}</Button>
             {tests[p.id] && (tests[p.id].ok ? <span className="flex items-center gap-1 text-[11px] text-[var(--dp-success)]"><CheckCircle2 size={12} />{tests[p.id].message}</span> : <span className="flex items-center gap-1 text-[11px] text-[var(--dp-error)]"><XCircle size={12} />{tests[p.id].message}</span>)}
@@ -65,6 +72,20 @@ function Field({ label, value, onChange, type = 'text' }: { label: string; value
     <label className="flex items-center gap-2">
       <span className="w-20 shrink-0 text-[11px] text-[var(--dp-text-dim)]">{label}</span>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} className="flex-1 h-7 px-2 text-[11px] rounded-[5px] bg-[var(--dp-bg-2)] border border-[var(--dp-border-strong)]" />
+    </label>
+  );
+}
+
+
+function ModelPicker({ id: _id, model, models, onChange, onFetch }: { id: string; model: string; models: string[]; onChange: (v: string) => void; onFetch: () => void }) {
+  return (
+    <label className="flex items-center gap-2">
+      <span className="w-20 shrink-0 text-[11px] text-[var(--dp-text-dim)]">Model</span>
+      <select value={model} onChange={(e) => onChange(e.target.value)} className="flex-1 min-w-0 h-7 px-1.5 text-[11px] rounded-[5px] bg-[var(--dp-bg-2)] border border-[var(--dp-border-strong)]">
+        {model && !models.includes(model) && <option value={model}>{model}</option>}
+        {models.map((m) => <option key={m} value={m}>{m}</option>)}
+      </select>
+      <button type="button" onClick={onFetch} className="h-7 px-2 text-[11px] rounded-[5px] border border-[var(--dp-border-strong)] hover:bg-[var(--dp-bg-3)] shrink-0">Fetch</button>
     </label>
   );
 }

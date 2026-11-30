@@ -149,3 +149,20 @@ select {
   animation-duration: 0.001ms !important;
   transition-duration: 0.001ms !important;
 }
+
+/* ---------- Markdown rendering for AI output ---------- */
+.dp-markdown { font-size: 12px; line-height: 1.55; color: var(--dp-text); word-break: break-word; }
+.dp-markdown > *:first-child { margin-top: 0; }
+.dp-markdown > *:last-child { margin-bottom: 0; }
+.dp-markdown h1, .dp-markdown h2, .dp-markdown h3, .dp-markdown h4, .dp-markdown h5, .dp-markdown h6 { font-weight: 600; margin: 0.7em 0 0.3em; line-height: 1.25; }
+.dp-markdown h1 { font-size: 1.25em; } .dp-markdown h2 { font-size: 1.15em; } .dp-markdown h3 { font-size: 1.05em; }
+.dp-markdown p { margin: 0.4em 0; }
+.dp-markdown ul, .dp-markdown ol { margin: 0.4em 0; padding-left: 1.3em; }
+.dp-markdown li { margin: 0.15em 0; }
+.dp-markdown blockquote { margin: 0.5em 0; padding: 0.2em 0.8em; border-left: 3px solid var(--dp-border-strong); color: var(--dp-text-dim); }
+.dp-markdown hr { border: 0; border-top: 1px solid var(--dp-border); margin: 0.7em 0; }
+.dp-markdown a { color: var(--dp-accent); text-decoration: none; } .dp-markdown a:hover { text-decoration: underline; }
+.dp-markdown code { font-family: var(--dp-font-mono); font-size: 0.9em; background: var(--dp-bg-2); border: 1px solid var(--dp-border); border-radius: 4px; padding: 0.05em 0.3em; }
+.dp-markdown pre.dp-code { margin: 0.5em 0; padding: 0.7em 0.8em; background: var(--dp-bg-2); border: 1px solid var(--dp-border); border-radius: 6px; overflow: auto; }
+.dp-markdown pre.dp-code code { background: transparent; border: 0; padding: 0; font-size: 11.5px; }
+.dp-markdown s { opacity: 0.7; }

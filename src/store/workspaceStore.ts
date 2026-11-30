@@ -18,7 +18,7 @@ export interface WorkspaceState {
   mode: WorkspaceMode;
   panels: Record<PanelId, PanelState>;
   setMode: (mode: WorkspaceMode) => void;
-  setPanelSize: (id: PanelId, size: number) => void;
+  setPanelSize: (id: PanelId, size: number | ((current: number) => number)) => void;
   setPanelCollapsed: (id: PanelId, collapsed: boolean) => void;
   togglePanel: (id: PanelId) => void;
   toggleCollapsed: (id: PanelId) => void;
@@ -52,9 +52,12 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       setMode: (mode) => set({ mode }),
 
       setPanelSize: (id, size) =>
-        set((s) => ({
-          panels: { ...s.panels, [id]: { ...s.panels[id], size: Math.max(48, Math.round(size)) } },
-        })),
+        set((s) => {
+          const current = s.panels[id].size;
+          const next = typeof size === 'function' ? size(current) : size;
+          const clamped = Math.max(48, Math.min(2000, Math.round(next)));
+          return { panels: { ...s.panels, [id]: { ...s.panels[id], size: clamped } } };
+        }),
 
       setPanelCollapsed: (id, collapsed) =>
         set((s) => ({ panels: { ...s.panels, [id]: { ...s.panels[id], collapsed } } })),
