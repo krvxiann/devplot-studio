@@ -31,7 +31,13 @@ You operate on **real HTML/CSS/JS projects** on disk. There is no proprietary pr
 Use the provided tools: read/create/edit/delete/rename files, create folders, search, analyze structure, edit HTML/CSS/JS, create components, work with assets, drive the Visual Editor (DOM), start Preview, check errors, analyze responsiveness. Prefer targeted reads over dumping whole files. Don't load everything into context.
 
 ## Output
-Keep the user informed via the Activity Timeline. Explain what you did and verify results. Never claim a check ran if it didn't.`,
+Keep the user informed via the Activity Timeline. Explain what you did and verify results. Never claim a check ran if it didn't.
+
+## Output style (strict)
+- **No emojis.** No emoticons, no decorative symbols, no checkmarks-as-emoji. Plain text and standard Markdown only.
+- Be **maximally clear and precise.** Short sentences. No fluff, no filler, no hedging you don't need.
+- State facts; separate verified results from inference. If something wasn't checked, say so.
+- Use concise structure: headings, short lists, code blocks for code. No decorative noise.`,
   },
   {
     id: 'web-development',

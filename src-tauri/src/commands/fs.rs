@@ -120,7 +120,13 @@ fn copy_dir(src: &std::path::Path, dst: &std::path::Path) -> std::io::Result<()>
             continue;
         }
         let name = entry.file_name();
+        // skip VCS/build output
         if name == ".git" || name == "node_modules" || name == "target" {
+            continue;
+        }
+        // never copy a destination that lives inside the source (recursion guard);
+        // e.g. restore point root/.devplot/restore/X under source root
+        if ty.is_dir() && dst.starts_with(entry.path()) {
             continue;
         }
         let target = dst.join(&name);

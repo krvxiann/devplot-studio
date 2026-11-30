@@ -106,7 +106,7 @@ function SkillDetails({ skill, onToggle, onRemove }: { skill: Skill; onToggle: (
       </div>
       {skill.warnings && skill.warnings.length > 0 && (
         <div className="rounded-[6px] border border-[var(--dp-warning)]/40 bg-[var(--dp-warning)]/10 p-2 text-[11px] text-[var(--dp-warning)]">
-          {skill.warnings.map((w, i) => <div key={i}>⚠ {w}</div>)}
+          {skill.warnings.map((w, i) => <div key={i}>{w}</div>)}
         </div>
       )}
       {skill.references.length > 0 && (

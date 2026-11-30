@@ -17,6 +17,7 @@ export function App() {
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   const theme = useSettingsStore((s) => s.appearance.theme);
   const reduceMotion = useSettingsStore((s) => s.appearance.reduceMotion);
+  const uiScale = useSettingsStore((s) => s.appearance.uiScale);
 
   // Keep <html> in sync.
   useEffect(() => {
@@ -40,6 +41,11 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.reduceMotion = reduceMotion ? 'true' : 'false';
   }, [reduceMotion]);
+
+  // whole-interface scale (accessibility + "bigger UI")
+  useEffect(() => {
+    document.documentElement.style.zoom = String(uiScale || 1);
+  }, [uiScale]);
 
   const setLocale = useCallback((locale: Locale) => setLanguage(locale), [setLanguage]);
 

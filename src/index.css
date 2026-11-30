@@ -33,8 +33,8 @@
   /* Geometry */
   --dp-radius: 6px;
   --dp-radius-sm: 4px;
-  --dp-topbar-h: 40px;
-  --dp-statusbar-h: 24px;
+  --dp-topbar-h: 44px;
+  --dp-statusbar-h: 26px;
 
   /* Fonts */
   --dp-font-ui: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -56,7 +56,7 @@ body {
   background: var(--dp-bg);
   color: var(--dp-text);
   font-family: var(--dp-font-ui);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
