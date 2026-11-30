@@ -12,8 +12,8 @@
   --dp-bg-active: #2a2a30;     /* active */
 
   /* Borders */
-  --dp-border: #26262b;
-  --dp-border-strong: #34343a;
+  --dp-border: #232328;
+  --dp-border-strong: #34343b;
 
   /* Text */
   --dp-text: #e4e4e7;
@@ -23,7 +23,7 @@
   /* Accent (single restrained accent) */
   --dp-accent: #6e8bff;
   --dp-accent-hover: #7f9aff;
-  --dp-accent-dim: rgba(110, 139, 255, 0.14);
+  --dp-accent-dim: rgba(110, 139, 255, 0.16);
 
   /* Status */
   --dp-success: #4ade80;
@@ -166,3 +166,10 @@ select {
 .dp-markdown pre.dp-code { margin: 0.5em 0; padding: 0.7em 0.8em; background: var(--dp-bg-2); border: 1px solid var(--dp-border); border-radius: 6px; overflow: auto; }
 .dp-markdown pre.dp-code code { background: transparent; border: 0; padding: 0; font-size: 11.5px; }
 .dp-markdown s { opacity: 0.7; }
+
+/* ---------- professional polish ---------- */
+button, a, input, select, textarea, [role="button"] { transition: background-color .12s ease, border-color .12s ease, color .12s ease, box-shadow .12s ease, opacity .12s ease; }
+.dp-panel { box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+kbd { font-family: var(--dp-font-mono); font-size: 11px; }
+::selection { background: rgba(110,139,255,.28); }
+input, select, textarea { accent-color: var(--dp-accent); }

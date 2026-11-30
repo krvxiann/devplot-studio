@@ -19,7 +19,7 @@ export function Button({ variant = 'default', className = '', children, ...rest 
     <button
       type="button"
       className={[
-        'inline-flex items-center justify-center gap-1.5 rounded-[5px] px-2.5 h-7 text-[12px] font-medium transition-colors',
+        'inline-flex items-center justify-center gap-1.5 rounded-[5px] px-3 h-8 text-[12.5px] font-medium transition-colors',
         'disabled:opacity-40 disabled:pointer-events-none',
         VARIANTS[variant],
         className,
